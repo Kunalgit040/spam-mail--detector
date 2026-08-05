@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorting Desk — Spam Detector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="desk">
+    <div class="eyebrow">Sorting Desk</div>
+    <h1>Is this message spam?</h1>
+    <p class="subhead">Paste the text of an email or SMS below. A Naive&nbsp;Bayes classifier, trained on ~5,500 labeled messages, will sort it.</p>
+
+    <div class="envelope">
+      <div class="airmail-stripe"></div>
+      <div class="envelope-body">
+        {% if result %}
+          <div class="stamp {{ 'spam' if result == 'SPAM EMAIL' else 'ham' }}">
+            {{ 'Spam' if result == 'SPAM EMAIL' else 'Not Spam' }}
+          </div>
+        {% endif %}
+
+        <form method="POST">
+          <label class="field-label" for="email_text">Message text</label>
+          <textarea id="email_text" name="email_text" placeholder="Paste the email or SMS text here…">{{ email_text or '' }}</textarea>
+          <div class="row">
+            <span class="hint">Nothing is stored — checked once, then discarded.</span>
+            <button type="submit">Scan message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>CountVectorizer → MultinomialNB · scikit-learn</footer>
+  </div>
+</body>
+</html>
