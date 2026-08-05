@@ -94,10 +94,10 @@ spam-detector/
 ├── static/
 │   └── style.css
 │
-└── screenshots/
-    ├── home.png
-    ├── spam.png
-    └── not_spam.png
+└── Screenshots/
+    ├── live_demo.png
+    ├── not_spam.png
+    └── spam.png
 ```
 
 ---
