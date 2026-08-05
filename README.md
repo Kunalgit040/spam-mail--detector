@@ -96,8 +96,8 @@ spam-detector/
 │
 └── screenshots/
     ├── home.png
-    ├── spam_prediction.png
-    └── not_spam_prediction.png
+    ├── spam.png
+    └── not_spam.png
 ```
 
 ---
